@@ -1,0 +1,5 @@
+Package {
+    name: "cook"
+    version: "0.1.0"
+    entry: "cook.main"
+}
