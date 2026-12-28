@@ -1,0 +1,12 @@
+---
+description: Write correct Blood code (anomalyco/blood) — syntax, ownership, effects, compile-test loop
+globs: ["**/*.blood", "**/package.blood", "**/workspace.blood"]
+alwaysApply: false
+---
+
+When working with Blood code, read `skills/blood/SKILL.md` in this
+repository first and follow it. Check `blood --version`, consult
+`blood guide <topic>` for the official rules, write code with a test,
+iterate with `blood test`, finish with `blood check` and `blood lint`.
+No Rust/Go/C habits: no `let mut`, no `std::`, no bare `Some(x)`, no
+semicolons. Never claim code works unless the compiler verified it.
