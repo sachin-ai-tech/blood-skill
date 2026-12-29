@@ -27,12 +27,19 @@ for rel in ["README.md", "LICENSE", "AGENTS.md", "GEMINI.md",
     check((ROOT / rel).exists(), f"missing {rel}")
 
 readme = (ROOT / "README.md").read_text() if (ROOT / "README.md").exists() else ""
+def inside_repo(rel):
+    # A crafted README must not make the validator probe paths outside the repo.
+    try:
+        return (ROOT / rel).resolve().is_relative_to(ROOT)
+    except (OSError, ValueError):
+        return False
+
 for img in re.findall(r'src="([^"]+)"', readme):
     if not img.startswith("http"):
-        check((ROOT / img).exists(), f"README image missing: {img}")
+        check(inside_repo(img) and (ROOT / img).exists(), f"README image missing: {img}")
 for link in re.findall(r"\]\(([^)#]+)\)", readme):
     if not link.startswith("http"):
-        check((ROOT / link).exists(), f"README link missing: {link}")
+        check(inside_repo(link) and (ROOT / link).exists(), f"README link missing: {link}")
 check("npx skills add sachin-ai-tech/blood-skill --skill blood" in readme,
       "README missing install command")
 check("first" not in readme.lower().split("honest limits")[0].split("what's inside")[0]
