@@ -1,7 +1,7 @@
 # Cookbook — compiler-verified examples
 
 Every example below is in `examples/cookbook/` at the repo root and was
-run with the real compiler: **Blood v0.0.25, `blood test` → 6 passed,
+run with the real compiler: **Blood v0.0.26, `blood test` → 6 passed,
 0 failed**, and `blood run` printed `total=12 status=paid at 7 evens=6`
 (28 Dec 2026, Linux x86-64). Copy these shapes; then re-verify with
 `blood test` on your version.
@@ -110,6 +110,6 @@ Run it yourself:
 
 ```sh
 cd examples/cookbook
-blood test   # 6 passed on v0.0.25
+blood test   # 6 passed on v0.0.26
 blood run    # total=12 status=paid at 7 evens=6
 ```

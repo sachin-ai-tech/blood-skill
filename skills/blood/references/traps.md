@@ -1,4 +1,4 @@
-# Traps and AI mistakes (v0.0.25)
+# Traps and AI mistakes (v0.0.26)
 
 Sources: upstream `docs/guide/traps.md` and the other guide cards.
 Run `blood guide traps` for the live card.
@@ -63,3 +63,19 @@ programs exit 101 on traps, 1 on uncaught failures.
 No imports (only `@prelude` bare), no `dyn`/associated types/generic
 trait methods, no implicit sharing, no arithmetic overloads, no `as`,
 no `Map.iter()`/`Vec.iter()`, no `String`/`Substring`.
+
+## Changed in v0.0.26 (29 Dec 2026)
+
+From the upstream v0.0.26 release notes; the cookbook examples in this
+repo were re-run on v0.0.26 (`blood test` → 6 passed).
+
+- Pattern shorthand `{ CONST }` now always binds a new local named
+  `CONST`; to match a constant/unit variant write `{ CONST: CONST }`.
+  This silently changes meaning of older code.
+- Untyped literals are rejected where no slot gives a type, e.g.
+  `"${2 + 3}"` fails with `untyped_literal`; write `"${2u64 + 3u64}"`
+  or annotate the binding.
+- `bytes.Writer` is dropped (use `Vec<u8>`); `Compression.None` is
+  renamed `Identity`; `blood daemon` is dropped. Minimum toolchain
+  pin rises to 0.0.26, and caches/stores from older versions may be
+  invalidated.

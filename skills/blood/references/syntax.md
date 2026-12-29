@@ -1,4 +1,4 @@
-# Blood syntax cheatsheet (verified against v0.0.25 guide cards)
+# Blood syntax cheatsheet (verified against v0.0.26 guide cards)
 
 Source: upstream `docs/guide/language.md` in anomalyco/blood. When in doubt
 run `blood guide language`.
