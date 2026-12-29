@@ -44,6 +44,8 @@ copy into your project: [`AGENTS.md`](AGENTS.md) (Codex/OpenCode),
 
 You also need Blood itself:
 
+> This runs Blood's official installer script. If you prefer, download `install.sh` first, read it, then run it.
+
 ```sh
 curl -fsSL https://blood-lang.org/install.sh | sh
 export PATH="$HOME/.blood/bin:$PATH"
