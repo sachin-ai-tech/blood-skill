@@ -1,4 +1,4 @@
-# Traps and AI mistakes (v0.0.27)
+# Traps and AI mistakes (v0.0.28)
 
 Sources: upstream `docs/guide/traps.md` and the other guide cards.
 Run `blood guide traps` for the live card.
@@ -114,4 +114,28 @@ no example changes needed).
   one out), MCP packages grew (catalog 119 → 128), plus `pkg/parquet`
   and a pure-Blood font parser. Upgrade path: `blood update`,
   `blood rewrite --to 0.0.27 --from 0.0.26 --apply`, then
+  `blood check && blood lint && blood test`.
+
+## Changed in v0.0.28 (30 Dec 2026)
+
+From the upstream v0.0.28 release notes; the cookbook examples in this
+repo were re-run on v0.0.28 (`blood test` → 6 passed, no example
+changes needed).
+
+- OpenSSL backends are removed: `crypto.openssl.Live`/`Sys` and
+  `tls.openssl.Live`/`Sys` (and `pkg/crypto/openssl`,
+  `pkg/tls/openssl`) are gone. Switch dependencies and `provide`
+  sites to `crypto.awslc` and `tls.awslc` (cross-platform, statically
+  linked AWS-LC + Argon2; TLS 1.3 client and server). AWS-LC rejects
+  `RsaPssPss*` if passed explicitly. TLS/crypto stay unaudited.
+- `ui.Input.Wheel` gains defaulted `notch`/`page` fields,
+  `ui.engine.Ephemera` gains `wheel_kind`, and `ui.engine.ScrollAt`
+  gains `wheel`/`wheel_last_ns`/`wheel_most` — update exhaustive
+  patterns without `..`.
+- Silent behavior: `pkg/otel` sends a default
+  `User-Agent: OTel-OTLP-Exporter-blood/0.0.28` when omitted,
+  `std.cli.report` exits `1` on non-`BrokenPipe` stdout errors, and
+  `crypto.awslc` computes Argon2 instead of failing `Unsupported`.
+- Upgrade path: `blood update`, `blood pkg update`,
+  `blood rewrite --to 0.0.28 --from 0.0.27 --apply`, then
   `blood check && blood lint && blood test`.
