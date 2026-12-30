@@ -8,7 +8,7 @@ description: Write, fix, test and review code in the Blood programming language 
 Blood is a general-purpose language (native + WebAssembly, no GC, no lifetime
 syntax, structured concurrency, compile-time ownership checks). It is
 **early pre-alpha**: it changes fast and promises no backward compatibility
-before 1.0. This skill was verified against **Blood v0.0.27** (30 Dec 2026):
+before 1.0. This skill was verified against **Blood v0.0.28** (30 Dec 2026):
 every example in `examples/cookbook/` compiled and passed `blood test` with
 that compiler. If the user's Blood version differs, trust the compiler and
 the official guide over this file.
@@ -86,7 +86,7 @@ Full detail in `references/`. The short version:
 - **Packages:** one `package.blood` per package (only `name` required),
   `workspace.blood` groups members, deps carry capability grants
   (`caps: [.Fs, .Net, ...]`). `blood pkg add <name>`, `blood pkg lock`.
-  Pin the compiler with `toolchain: "0.0.27"` / `blood toolchain use`.
+  Pin the compiler with `toolchain: "0.0.28"` / `blood toolchain use`.
 - **Testing:** `test "name" { assert ... }`, property tests with
   `(seed: u64, mut random: std.Tape)`, service fakes via `provide`.
 
@@ -111,12 +111,12 @@ stored capturing closures, `dyn Trait`, forgetting `needs`/`fails`,
   pinning, tests, property tests, concurrency.
 - `references/traps.md` — diagnostic codes, runtime traps, AI-mistake table.
 - `references/cookbook.md` — verified examples (also runnable in
-  `examples/cookbook/` at the repo root; 6 tests, all passing on v0.0.27).
+  `examples/cookbook/` at the repo root; 6 tests, all passing on v0.0.28).
 
 ## Honest limits
 
 - Blood is pre-alpha; crypto/TLS are unaudited — do not recommend Blood for
   production security-sensitive code. Windows support is experimental.
-- This skill teaches the language as of v0.0.27. When the compiler and this
+- This skill teaches the language as of v0.0.28. When the compiler and this
   skill disagree, the compiler and `blood guide` win — update your code,
   and tell the user what changed.
