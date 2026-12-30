@@ -1,4 +1,4 @@
-# Traps and AI mistakes (v0.0.26)
+# Traps and AI mistakes (v0.0.27)
 
 Sources: upstream `docs/guide/traps.md` and the other guide cards.
 Run `blood guide traps` for the live card.
@@ -79,3 +79,39 @@ repo were re-run on v0.0.26 (`blood test` → 6 passed).
   renamed `Identity`; `blood daemon` is dropped. Minimum toolchain
   pin rises to 0.0.26, and caches/stores from older versions may be
   invalidated.
+
+## Changed in v0.0.27 (30 Dec 2026)
+
+From the upstream v0.0.27 release notes and `UPGRADE.md`; the cookbook
+examples in this repo were re-run on v0.0.27 (`blood test` → 6 passed,
+no example changes needed).
+
+- TLS and crypto are explicit capabilities now: networking/auth code
+  declares `needs { tls.Tls }` / `needs { crypto.Crypto }` and you
+  provide a layer once at `main`/`test` (`tls.Unaudited`, `tls.openssl`
+  where enabled, or fail-closed `tls.Disabled` for plaintext-only).
+  `http.ClientTls` and `tls.UnauditedStore` are removed; `jwt` sign/verify
+  and `pg` SCRAM need `crypto.Crypto`. TLS/crypto stay unaudited.
+- Root `Grant` entries in `package.blood`/`workspace.blood` now require
+  `source: .Blood` or `source: .Git { url, path? }`. Add it by hand
+  before bumping a `toolchain: "0.0.26"` pin (0.0.26 rejects `source`,
+  0.0.27 rejects its absence). `bsqlite`/`sql.sqlite` also need the
+  `.Random` capability (per-connection seeded SQL `random()`).
+- Repeat-fill constructors (`std.Vec.filled`, `std.slice.new`, arena/buf
+  variants) now require `T: std.Clone` at every length; use
+  `std.Vec.from_fn` or `with_capacity` + `push` otherwise.
+- Ownership got stricter: implicit copies/acquires of owned
+  interior-mutable values are rejected (move explicitly or share via
+  `std.sync.Shared`), and mutated literal/constant owning locals settle
+  as owned — a borrowed `str` local later reassigned needs `.clone()`.
+  `fork` also rejects inner stateful/cleanup-bearing `provide` layers.
+- Silent behavior: `http` static file serving 404s dot-prefixed paths
+  by default (`dotfiles: .WellKnown` / `.Allow` to opt in), cross-origin
+  redirects no longer re-attach stripped auth headers, and caches/stores
+  from older versions are invalidated (cache format 43 → 47).
+- New and compatible: service operations can declare default parameter
+  values, `std.Box` accepts linear values (`std.Box.into_inner` moves
+  one out), MCP packages grew (catalog 119 → 128), plus `pkg/parquet`
+  and a pure-Blood font parser. Upgrade path: `blood update`,
+  `blood rewrite --to 0.0.27 --from 0.0.26 --apply`, then
+  `blood check && blood lint && blood test`.

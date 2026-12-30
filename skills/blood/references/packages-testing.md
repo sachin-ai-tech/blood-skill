@@ -1,4 +1,4 @@
-# Packages, testing, concurrency (v0.0.26)
+# Packages, testing, concurrency (v0.0.27)
 
 Sources: upstream `docs/guide/packages.md`, `testing.md`, `concurrency.md`.
 
@@ -28,7 +28,7 @@ Package {
   `blood pkg lock`.
 - Publishing: no central registry. `blood new mylib --lib`, push to Git,
   tag it; others add `github:owner/mylib@v0.1.0`.
-- Pin the compiler: `toolchain: "0.0.26"` in `workspace.blood` or a
+- Pin the compiler: `toolchain: "0.0.27"` in `workspace.blood` or a
   standalone `package.blood`; `blood toolchain use|install|list`.
   `BLOOD_TOOLCHAIN=X.Y.Z` overrides the pin.
 
