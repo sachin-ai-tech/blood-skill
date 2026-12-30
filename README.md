@@ -7,7 +7,7 @@
 **Teach any AI coding agent to write correct [Blood](https://blood-lang.org) code.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-red.svg)](LICENSE)
-[![Blood version](https://img.shields.io/badge/Blood-v0.0.26%20verified-red.svg)](https://github.com/anomalyco/blood/releases/tag/v0.0.26)
+[![Blood version](https://img.shields.io/badge/Blood-v0.0.27%20verified-red.svg)](https://github.com/anomalyco/blood/releases/tag/v0.0.27)
 [![Install](https://img.shields.io/badge/install-npx%20skills%20add-black.svg)](#install)
 [![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI%20%C2%B7%20OpenCode-blue.svg)](#install)
 
@@ -83,9 +83,9 @@ finish with `blood check` and `blood lint`.
 ## Verified, not vibes
 
 Every example in the cookbook was run with the real compiler before
-publishing: **Blood v0.0.26, `blood test` → 6 passed, 0 failed**, and
+publishing: **Blood v0.0.27, `blood test` → 6 passed, 0 failed**, and
 `blood run` printed `total=12 status=paid at 7 evens=6`
-(28 Dec 2026, Linux x86-64). The teaching content is written from the
+(30 Dec 2026, Linux x86-64). The teaching content is written from the
 official guide cards in [anomalyco/blood](https://github.com/anomalyco/blood)
 (`docs/guide/`), not from model memory.
 
@@ -95,7 +95,7 @@ official guide cards in [anomalyco/blood](https://github.com/anomalyco/blood)
   compatibility before 1.0, its ownership checker has known gaps, and
   its crypto/TLS are unaudited — upstream says do not use them in
   production. Windows support is experimental.
-- This skill is pinned to **v0.0.26**. When your compiler and this skill
+- This skill is pinned to **v0.0.27**. When your compiler and this skill
   disagree, the compiler and `blood guide` win. The skill tells your
   agent exactly that.
 - This is an independent community skill, not affiliated with the Blood
