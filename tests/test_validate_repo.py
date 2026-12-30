@@ -23,4 +23,4 @@ def test_images_reasonable():
 def test_skill_frontmatter():
     t = (ROOT / "skills/blood/SKILL.md").read_text()
     assert t.startswith("---\nname: blood\n"), "frontmatter"
-    assert "v0.0.26" in t, "version pin missing"
+    assert "v0.0.27" in t, "version pin missing"
