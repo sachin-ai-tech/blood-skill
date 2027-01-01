@@ -1,4 +1,4 @@
-# Traps and AI mistakes (v0.0.28)
+# Traps and AI mistakes (v0.0.30)
 
 Sources: upstream `docs/guide/traps.md` and the other guide cards.
 Run `blood guide traps` for the live card.
@@ -139,3 +139,19 @@ changes needed).
 - Upgrade path: `blood update`, `blood pkg update`,
   `blood rewrite --to 0.0.28 --from 0.0.27 --apply`, then
   `blood check && blood lint && blood test`.
+
+
+## Changed in v0.0.29 (1 Jan 2027)
+
+- `@sealed` closes trait/service/struct: outside the home package, you cannot implement, provide, or construct them.
+- Impl visibility tightened: `pub impl` is rejected (`syntax_error`); a `priv impl` with an all-public head is rejected (`privacy_violation`).
+- `blood check`/`test`/`build` are scoped to the target package's dependency closure.
+- New: `std.Log.Sim`, per-target `Ffi.links`, `pkg/s3/sigv4`, `pkg/epub`, `pkg/bibtex`, and RSA/ECDSA on `crypto.Crypto` (unaudited).
+
+## Changed in v0.0.30 (1 Jan 2027)
+
+- Point release: no `std`/`pkg` signature changes.
+- Ownership: rebinding a borrowed local with a live slot borrow is rejected; a `view buf<T>` from a lent local is rejected (`view_escapes`).
+- Non-Windows AArch64 needs Clang 18+ / Apple Clang 17+; checkout-pin floor is 0.0.30.
+- `pkg/grammar` limits return `ERR_LIMIT`.
+- Cookbook re-run: 6 passed.
