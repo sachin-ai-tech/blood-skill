@@ -1,4 +1,4 @@
-# Ownership, effects and failures (v0.0.28)
+# Ownership, effects and failures (v0.0.30)
 
 Sources: upstream `docs/guide/ownership.md` and `docs/guide/effects.md`.
 Run `blood guide ownership` / `blood guide effects` for the live cards.
